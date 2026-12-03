@@ -329,6 +329,48 @@ summary:hover{padding-left:12px}
   .phero h1 .ln>span,.phero .eyebrow,.phero .lede,.phero .cta-row,.scrollcue{opacity:1;transform:none}
   .hl{width:96px}
 }
+
+/* ===== six symmetrical package cards (mirrors PackageTiers) ===== */
+.pc-sec{background:#1a1410;color:var(--bone)}
+.pc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:64px;perspective:1400px}
+.pc{--rx:0deg;--ry:0deg;position:relative;display:flex;flex-direction:column;min-height:640px;background:#2a211b;border:1px solid rgba(231,199,154,.22);overflow:hidden;isolation:isolate;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .6s}
+.pc:hover{border-color:rgba(231,199,154,.7);box-shadow:0 34px 64px -30px rgba(0,0,0,.8)}
+.pc::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(231,199,154,.15),transparent 62%);opacity:0;transition:opacity .5s}
+.pc:hover::before{opacity:1}
+.pc .m{position:relative;aspect-ratio:16/10;overflow:hidden;background:#120d0a}
+.pc .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .m img{transform:scale(1.09)}
+.pc .m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,10,.05) 40%,#2a211b 100%)}
+.pc .no{position:absolute;left:22px;top:16px;z-index:2;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.pc .bd{position:absolute;right:18px;top:16px;z-index:2;padding:7px 12px;border:1px solid var(--gold);background:rgba(18,13,10,.55);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+.pc .b{display:flex;flex-direction:column;flex:1;padding:6px 34px 34px}
+.pc h3{font-size:clamp(36px,3.4vw,50px);font-weight:300;margin-bottom:12px;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s}
+.pc:hover h3{transform:translateX(8px);color:var(--gold)}
+.pc .tg{color:rgba(244,240,232,.75);font-size:16px;min-height:80px}
+.pc ul{list-style:none;margin:18px 0 28px;border-top:1px solid rgba(231,199,154,.25)}
+.pc li{position:relative;min-height:46px;padding:12px 0 12px 22px;border-bottom:1px solid rgba(244,240,232,.1);font-size:15px;color:rgba(244,240,232,.92)}
+.pc li::before{content:"";position:absolute;left:0;top:50%;width:9px;height:1px;background:var(--gold)}
+.pc .btn{margin-top:auto;align-self:flex-start;color:var(--bone);border-color:rgba(244,240,232,.55)}
+.pc .btn:hover{background:var(--bone);color:var(--espresso)}
+.pc.feat{background:linear-gradient(180deg,#34281f,#241c17);border-color:rgba(231,199,154,.7)}
+.pc.feat .m::after{background:linear-gradient(180deg,rgba(18,13,10,.05) 40%,#2c221a 100%)}
+.pc.feat .btn{background:var(--gold);border-color:var(--gold);color:var(--espresso)}
+.pc.feat .btn:hover{background:transparent;color:var(--gold)}
+.pc.hit{animation:pchit 1.6s ease}
+@keyframes pchit{0%{box-shadow:0 0 0 0 rgba(231,199,154,0)}30%{box-shadow:0 0 0 3px rgba(231,199,154,.9)}100%{box-shadow:0 0 0 0 rgba(231,199,154,0)}}
+.pc.wide{grid-column:1/-1;flex-direction:row;min-height:0;background:linear-gradient(90deg,#2a211b,#1f1813);border-color:rgba(231,199,154,.5)}
+.pc.wide .m{flex:0 0 46%;aspect-ratio:auto;min-height:460px}
+.pc.wide .m::after{background:linear-gradient(90deg,rgba(18,13,10,.05) 45%,#2a211b 100%)}
+.pc.wide .b{justify-content:center;padding:48px 56px 48px 24px}
+.pc.wide h3{font-size:clamp(40px,4vw,60px)}
+.pc.wide .tg{min-height:0;max-width:560px;font-size:17px}
+.pc.wide ul{max-width:560px}
+.pc.wide .btn{margin-top:4px;background:var(--gold);border-color:var(--gold);color:var(--espresso)}
+.pc.wide .btn:hover{background:transparent;color:var(--gold)}
+.pc.wide .no{font-size:16px;letter-spacing:.22em;text-transform:uppercase;font-style:normal}
+@media(max-width:900px){.pc.wide{flex-direction:column}.pc.wide .m{flex:none;aspect-ratio:16/10;min-height:0}.pc.wide .m::after{background:linear-gradient(180deg,rgba(18,13,10,.05) 40%,#2a211b 100%)}.pc.wide .b{padding:6px 24px 28px}}
+@media(max-width:1000px){.pc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.pc-grid{grid-template-columns:1fr}.pc{min-height:0}.pc .b{padding:6px 24px 28px}}
 </style>
 </head>
 <body data-page="dj">
@@ -341,7 +383,7 @@ summary:hover{padding-left:12px}
     <div class="eyebrow">Indian · Punjabi · Asian weddings</div>
     <h1><span class="ln"><span>Indian &amp; Asian</span></span><span class="ln"><span>wedding DJ</span></span><span class="ln"><span>packages.</span></span></h1>
     <p class="lede">Six ways to bring sound, lighting and cinematic LED to your celebration. Planned to perfection, executed with precision, held to the Euphoria Standard.</p>
-    <div class="cta-row"><a class="btn solid mag" href="contact.html">Check Your Dates</a><a class="btn mag" href="#packages">Explore the packages</a></div>
+    <div class="cta-row"><a class="btn solid mag" href="contact.html">Enquire for your date</a><a class="btn mag" href="#packages">Explore the packages</a></div>
     <p style="margin-top:22px;font-size:12px;opacity:.65">Placeholder photo from the old packages page <span class="flag">replace with hero video</span></p>
   </div>
   <div class="scrollcue"><i></i>Scroll</div>
@@ -400,6 +442,16 @@ summary:hover{padding-left:12px}
   <p style="margin-top:22px;font-size:13px;opacity:.65"><i class="flag">Aura &amp; Radiance use stand-in photos (none on the old page)</i> <i class="flag">Equipment counts &amp; screen sizes kept off: pack's Luminaire spec has a typo ("4/m6mx2m")</i></p>
 </div></section>
 
+
+<!-- SIX CARDS (symmetrical, from PackageTiers) -->
+<section class="pc-sec" id="compare"><div class="wrap">
+  <span class="hl rv"></span>
+  <div class="eyebrow rv" style="color:var(--gold)">All six, side by side</div>
+  <h2 class="rv d1" style="max-width:760px">Every package, at a glance.</h2>
+  <p class="lede rv d2">Six starting points, each shaped further once we know your venue, your guests and your vision. <span class="flag">Cards fill from the PackageTiers collection</span></p>
+  <div class="pc-grid" id="pcgrid"></div>
+</div></section>
+
 <!-- LUMINAIRE SPOTLIGHT -->
 <section class="tint" id="luminaire"><div class="wrap split">
   <div>
@@ -456,8 +508,8 @@ summary:hover{padding-left:12px}
 <section class="dark close glow"><div class="wrap" style="padding-top:20px">
   <span class="hl rv"></span>
   <h2 class="rv">Let's create your Euphoria.</h2>
-  <p class="lede rv d1">Tell us the date and the venue. We'll guide you through the packages and the finishing touches.</p>
-  <div class="cta-row rv d2"><a class="btn solid mag" href="contact.html">Check Your Dates</a></div>
+  <p class="lede rv d1">Tell us the date and the venue. We'll guide you through the packages and the finishing touches. Sending an enquiry does not secure a date.</p>
+  <div class="cta-row rv d2"><a class="btn solid mag" href="contact.html">Enquire for your date</a></div>
 </div></section>
 
 <script type="application/ld+json">
@@ -483,7 +535,7 @@ summary:hover{padding-left:12px}
   var cur=document.body.dataset.page;
   var nav='<div class="wrap"><a class="logo" href="https://www.euphoria-sounds.com/blank-10"><span><span class="t">EUPHORIA</span><small>SOUNDS</small></span><span class="bars"><i style="height:30px"></i><i style="height:16px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:12px"></i></span></a><ul>'+
     pages.map(function(p){return '<li><a href="'+p[1]+'"'+(p[2]===cur?' class="on"':'')+'>'+p[0]+'</a></li>'}).join('')+
-    '</ul><a class="btn" href="contact.html">Check Your Dates</a></div>';
+    '</ul><a class="btn" href="contact.html">Enquire for your date</a></div>';
   var n=document.createElement('nav');n.className='top';n.innerHTML=nav;document.body.prepend(n);
   var f=document.createElement('footer');f.className='site';
   f.innerHTML='<div class="wrap"><div class="fg"><div><div class="logo"><span><span class="t">EUPHORIA</span><small>SOUNDS</small></span><span class="bars"><i style="height:30px"></i><i style="height:16px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:12px"></i></span></div><p style="margin-top:20px;max-width:300px">Unforgettable atmospheres. Unmatched standards. Luxury Indian, Punjabi and Asian wedding DJs.</p></div>'+
@@ -621,6 +673,36 @@ summary:hover{padding-left:12px}
       b.addEventListener('mouseleave',function(){b.style.transform=''});
     });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var B='https://static.wixstatic.com/media/';
+  function wx(id,w,h){return B+id+'/v1/fill/w_'+w+',h_'+h+',al_c,q_85,enc_auto/euphoria-sounds.jpg'}
+  var P=[
+   {t:'Essence',img:'a9508e_dd1aa3332f3e4144a228b7675872ba6f~mv2.png',tg:'Elegant and powerful, perfect for intimate celebrations.',f:['Euphoria Professional Host & DJ','Signature DJ booth & velvet backdrop','Moving-head lighting','Lighting technician on site'],cta:'Ask about Essence'},
+   {t:'Aura',img:'11062b_dff72ded8cc246eca842d3de1efe6a80~mv2.jpg',tg:'Enhanced lighting design and atmosphere, without a screen.',f:['Everything in Essence','Extended lighting rig with staging','Haze for depth and atmosphere','Wireless mic system'],cta:'Ask about Aura'},
+   {t:'Radiance',img:'a9508e_492637d7c7374a119d6b8b9cd851c8b3~mv2.jpeg',tg:'Atmosphere and impact, just short of full cinematic scale.',f:['Everything in Aura','HD LED screen & staging','Lighting & visual technician'],cta:'Ask about Radiance'},
+   {t:'Luminaire',img:'a9508e_492637d7c7374a119d6b8b9cd851c8b3~mv2.jpeg',tg:'Cinematic LED centrepiece: sound and visuals in harmony.',f:['Everything in Radiance','Larger-format HD LED screen','Full lighting & visual production'],cta:'Ask about Luminaire',feat:1,badge:'Most requested'},
+   {t:'Panorama',img:'a9508e_0022dc2770fd4c72a2304678e078b13e~mv2.jpg',tg:'Immersive widescreen LED and lighting, built for a big room.',f:['Everything in Luminaire','Widescreen HD LED wall','Extended lighting production'],cta:'Ask about Panorama'},
+   {t:'Visionary',img:'a9508e_6c3d2dee4f3948b983ab22ca8a72a165~mv2.jpg',tg:'Bespoke production, designed from the ground up.',f:['A production entirely your own','Scale and screen size without limits','Designed together with our team'],cta:'Talk to us about Visionary',badge:'Bespoke'},
+   {t:'Bespoke',img:'a9508e_6c3d2dee4f3948b983ab22ca8a72a165~mv2.jpg',tg:'Beyond the six: a production designed entirely around your vision, your venue and your imagination.',f:['Custom LED and lighting design, drawn up for your room','Live acts, effects and finishing touches woven in','Designed one-to-one with our creative team'],cta:'Talk to us about a bespoke production',wide:1,badge:'Bespoke',tag:'Something entirely your own'}
+  ];
+  var R=['i','ii','iii','iv','v','vi'],g=document.getElementById('pcgrid');
+  P.forEach(function(p,i){
+    var a=document.createElement('article');a.className='pc rv'+(p.feat?' feat':'')+(p.wide?' wide':'')+' d'+(i%3+1);
+    a.innerHTML='<div class="m"><img src="'+wx(p.img,900,560)+'" alt="Euphoria '+p.t+' set-up" loading="lazy"><span class="no">'+(p.wide?(p.tag||''):R[i])+'</span>'+(p.badge&&!p.wide?'<span class="bd">'+p.badge+'</span>':'')+'</div><div class="b"><h3>'+p.t+'</h3><p class="tg">'+p.tg+'</p><ul>'+p.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><a class="btn" href="contact.html?package='+encodeURIComponent(p.t)+'">'+p.cta+'</a></div>';
+    a.addEventListener('mousemove',function(e){var r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){a.style.setProperty('--rx',(-y*5)+'deg');a.style.setProperty('--ry',(x*6)+'deg')}});
+    a.addEventListener('mouseleave',function(){a.style.setProperty('--rx','0deg');a.style.setProperty('--ry','0deg')});
+    g.appendChild(a);
+    if(window.__io)window.__io.observe(a);
+  });
+  /* reveal for the generated cards */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  g.querySelectorAll('.pc').forEach(function(c){io.observe(c)});
 })();
 </script>
 </body>
